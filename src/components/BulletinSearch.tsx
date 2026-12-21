@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { createClient } from '@supabase/supabase-js';
-import { SCHOOL_INFO } from '../config/school';
+import { SCHOOL_INFO, MEDIA_CONFIG } from '../config/school';
 
 const SUPABASE_URL = "https://kwbdawzllmgfsfqpafyu.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3YmRhd3psbG1nZnNmcXBhZnl1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY0NDYyNTksImV4cCI6MjEwMjAyMjI1OX0.HR8WHmAP2QOFN70AEBPN1NGNAw5BqDuuMDYpkqe3rCg";
@@ -272,9 +272,16 @@ export const BulletinSearch: React.FC = () => {
             </div>
 
             <div className="bg-white rounded-2xl p-6 sm:p-8 text-slate-800 shadow-2xl relative overflow-hidden">
-              <div className="text-center border-b-2 border-slate-200 pb-4 mb-6 space-y-1">
+              <div className="flex flex-col items-center justify-center text-center border-b-2 border-slate-200 pb-4 mb-6 space-y-1.5">
+                <img
+                  src={MEDIA_CONFIG.logo}
+                  alt="Logo JBS2"
+                  className="h-14 w-auto object-contain"
+                />
                 <h3 className="font-extrabold text-lg text-[#0a2540]">{SCHOOL_INFO.shortName}</h3>
-                <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">Bulletin Récapitulatif - 3ème Trimestre</p>
+                <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">
+                  Bulletin Récapitulatif - 1er Trimestre 2026-2027
+                </p>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
