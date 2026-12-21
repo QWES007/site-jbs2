@@ -1,21 +1,25 @@
-const fs = require('fs');
+﻿const fs = require('fs');
 const XLSX = require('xlsx');
 
-const workbook = XLSX.readFile('COLLECTE_MOYENNES_COLLEGE JEAN BAPTISTE DE LA SALLE 2 YOPOUGON MOSSIKRO_3è Trimestre_2025-2026.xlsx');
+const workbook = XLSX.readFile('COLLECTE_MOYENNES_C. P. T. JEAN BAPTISTE DE LA SALLE 2_1er Trimestre_2026-2027.xlsx');
 const sheetName = workbook.SheetNames[0];
 const worksheet = workbook.Sheets[sheetName];
 const data = XLSX.utils.sheet_to_json(worksheet);
 
 const students = data.map((row, index) => {
+    const nomPart = String(row['Nom & Prénoms'] || row['nom et prenoms'] || '').trim();
+    const prenomPart = String(row['__EMPTY'] || '').trim();
+    const fullName = [nomPart, prenomPart].filter(Boolean).join(' ').replace(/\s+/g, ' ');
+
     return {
         id: index + 1,
-        matricule: String(row['Matricule'] || ''),
-        nom: String(row['nom et prenoms'] || ''),
+        matricule: String(row['Matricule'] || '').trim(),
+        nom: fullName,
         prenom: '',
-        classe: String(row['Classe'] || ''),
-        niveau: String(row['Niveau'] || ''),
-        moyenne: String(row['Moy Trim'] || '0'),
-        rang: String(row['Rang'] || 'N/A'),
+        classe: String(row['Classe'] || '').trim(),
+        niveau: String(row['Niveau'] || '').trim(),
+        moyenne: String(row['Moy Trim'] ?? '0').trim(),
+        rang: String(row['Rang'] ?? 'N/A').trim(),
         francais: {
             globale: row['Français'] !== undefined ? String(row['Français']) : null,
             comp: row['Composition Française'] !== undefined ? String(row['Composition Française']) : null,
@@ -41,7 +45,6 @@ const students = data.map((row, index) => {
     };
 });
 
-// Nettoyage des notes non définies
 students.forEach(s => {
     Object.keys(s.notes).forEach(key => {
         if (s.notes[key] === undefined) {
