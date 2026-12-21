@@ -32,3 +32,60 @@
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  /* Masquer uniquement les contrôles d'interface et la navigation */
+  .no-print,
+  nav,
+  header:not(.print-header) {
+    display: none !important;
+  }
+
+  /* Réinitialiser le flux et éviter les coupures de logo/modales */
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bulletin-card,
+  .bulletin-container {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .print-logo,
+  img {
+    max-height: 70px !important;
+    width: auto !important;
+    object-fit: contain !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  tr,
+  .bulletin-summary {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
